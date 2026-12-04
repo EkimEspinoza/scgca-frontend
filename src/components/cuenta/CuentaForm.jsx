@@ -1,6 +1,6 @@
 // Presenta el formulario para crear o editar una cuenta.
 import { AccountBalanceWalletOutlined, Close as CloseIcon, Save } from '@mui/icons-material'
-import { Autocomplete, Box, Button, CircularProgress, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, TextField, Typography } from '@mui/material'
+import { Alert, Autocomplete, Box, Button, CircularProgress, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, TextField, Typography } from '@mui/material'
 
 export default function CuentaForm({ open, modoEdicion, formulario, empresas, comparativos, erroresFormulario, guardando, onClose, onChange, onCatalogChange, onSubmit }) {
   const empresa = empresas.find((item) => String(item.id_empresa) === String(formulario.Id_Empresa)) ?? null
@@ -19,30 +19,46 @@ export default function CuentaForm({ open, modoEdicion, formulario, empresas, co
       </Box>
       <IconButton onClick={onClose} disabled={guardando} size="small" aria-label="Cerrar formulario"><CloseIcon /></IconButton>
     </DialogTitle>
-    <DialogContent>
-      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2, pt: 1 }}>
-        <Autocomplete
-          options={empresasOpciones}
-          value={empresa}
-          getOptionLabel={(item) => item ? item.nombre_comercial || item.descripcion || `Empresa ${item.id_empresa}` : ''}
-          isOptionEqualToValue={(option, value) => option.id_empresa === value.id_empresa}
-          onChange={(_event, value) => onCatalogChange({ target: { name: 'Id_Empresa', value: value ? String(value.id_empresa) : '' } })}
-          disabled={guardando}
-          renderInput={(params) => <TextField {...params} label="Empresa" required error={Boolean(erroresFormulario.Id_Empresa)} helperText={erroresFormulario.Id_Empresa} />}
-        />
-        <TextField label="Cuenta" name="CUENTA" value={formulario.CUENTA} onChange={onChange} slotProps={{ htmlInput: { inputMode: 'numeric', maxLength: 10 } }} error={Boolean(erroresFormulario.CUENTA)} helperText={erroresFormulario.CUENTA || 'Código contable de la empresa.'} required disabled={guardando} />
-        <TextField label="Cuenta PK" name="CUENTA_PK" value={formulario.CUENTA_PK} onChange={onChange} slotProps={{ htmlInput: { inputMode: 'numeric', maxLength: 15 } }} error={Boolean(erroresFormulario.CUENTA_PK)} helperText={erroresFormulario.CUENTA_PK || 'Código global único de la cuenta.'} required disabled={guardando} />
-        <Autocomplete
-          options={comparativosOpciones}
-          value={comparativo}
-          getOptionLabel={(item) => item ? `${item.Id_Cuenta_Comparativo} · ${item.Des_Cuenta_Comparativo}` : ''}
-          isOptionEqualToValue={(option, value) => option.Id_Cuenta_Comparativo === value.Id_Cuenta_Comparativo}
-          onChange={(_event, value) => onCatalogChange({ target: { name: 'Id_Cuenta_Comparativo', value: value ? String(value.Id_Cuenta_Comparativo) : '' } })}
-          disabled={guardando}
-          renderInput={(params) => <TextField {...params} label="Cuenta Comparativo" required error={Boolean(erroresFormulario.Id_Cuenta_Comparativo)} helperText={erroresFormulario.Id_Cuenta_Comparativo} />}
-        />
-        <TextField label="Descripción" name="DESCRIPCION_CUENTA" value={formulario.DESCRIPCION_CUENTA} onChange={onChange} slotProps={{ htmlInput: { maxLength: 250 } }} error={Boolean(erroresFormulario.DESCRIPCION_CUENTA)} helperText={erroresFormulario.DESCRIPCION_CUENTA || 'Descripción asociada al código de cuenta.'} required disabled={guardando} sx={{ gridColumn: { sm: '1 / -1' } }} />
-        <Typography variant="caption" color="text.secondary" sx={{ gridColumn: { sm: '1 / -1' } }}>El identificador interno y el estado se administran automáticamente.</Typography>
+    <DialogContent sx={{ pt: 1 }}>
+      <Box sx={{ display: 'grid', gap: 2.25, pt: 0.5 }}>
+        <Box>
+          <Typography variant="subtitle2" fontWeight={700}>Identificación de la cuenta</Typography>
+          <Typography variant="caption" color="text.secondary">Selecciona la empresa e ingresa el código contable.</Typography>
+        </Box>
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2 }}>
+          <Autocomplete
+            options={empresasOpciones}
+            value={empresa}
+            getOptionLabel={(item) => item ? item.nombre_comercial || item.descripcion || `Empresa ${item.id_empresa}` : ''}
+            isOptionEqualToValue={(option, value) => option.id_empresa === value.id_empresa}
+            onChange={(_event, value) => onCatalogChange({ target: { name: 'Id_Empresa', value: value ? String(value.id_empresa) : '' } })}
+            disabled={guardando}
+            renderInput={(params) => <TextField {...params} label="Empresa" required error={Boolean(erroresFormulario.Id_Empresa)} helperText={erroresFormulario.Id_Empresa} />}
+          />
+          <TextField label="Cuenta" name="CUENTA" value={formulario.CUENTA} onChange={onChange} slotProps={{ htmlInput: { inputMode: 'numeric', maxLength: 10 } }} error={Boolean(erroresFormulario.CUENTA)} helperText={erroresFormulario.CUENTA || 'Código contable de la empresa.'} required disabled={guardando} />
+        </Box>
+        <Box>
+          <Typography variant="subtitle2" fontWeight={700}>Clasificación y descripción</Typography>
+          <Typography variant="caption" color="text.secondary">Relaciona la cuenta con su comparativo y define el nombre que se mostrará.</Typography>
+        </Box>
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2 }}>
+          <Autocomplete
+            options={comparativosOpciones}
+            value={comparativo}
+            getOptionLabel={(item) => item ? `${item.Id_Cuenta_Comparativo} · ${item.Des_Cuenta_Comparativo}` : ''}
+            isOptionEqualToValue={(option, value) => option.Id_Cuenta_Comparativo === value.Id_Cuenta_Comparativo}
+            onChange={(_event, value) => onCatalogChange({ target: { name: 'Id_Cuenta_Comparativo', value: value ? String(value.Id_Cuenta_Comparativo) : '' } })}
+            disabled={guardando}
+            renderInput={(params) => <TextField {...params} label="Cuenta Comparativo" required error={Boolean(erroresFormulario.Id_Cuenta_Comparativo)} helperText={erroresFormulario.Id_Cuenta_Comparativo || 'Selecciona su categoría de comparación.'} />}
+            sx={{ gridColumn: { sm: '1 / -1' } }}
+          />
+          <TextField label="Descripción" name="DESCRIPCION_CUENTA" value={formulario.DESCRIPCION_CUENTA} onChange={onChange} slotProps={{ htmlInput: { maxLength: 250 } }} error={Boolean(erroresFormulario.DESCRIPCION_CUENTA)} helperText={erroresFormulario.DESCRIPCION_CUENTA || (modoEdicion ? 'Descripción de la cuenta.' : 'Se guardará con el número de cuenta entre paréntesis.')} required disabled={guardando} sx={{ gridColumn: { sm: '1 / -1' } }} />
+        </Box>
+        <Alert severity="info" variant="outlined" sx={{ borderRadius: 2, alignItems: 'center', '& .MuiAlert-message': { py: 0.25 } }}>
+          {modoEdicion
+            ? 'La Cuenta PK se genera con el código de empresa y la cuenta. Al cambiar cualquiera de esos datos, se actualizará automáticamente.'
+            : 'La Cuenta PK se genera con el código de empresa y la cuenta. Al crear, el número de cuenta se agrega al final de la descripción.'}
+        </Alert>
       </Box>
     </DialogContent>
     <DialogActions sx={{ px: 3, pb: 2.5, pt: 1.5 }}>

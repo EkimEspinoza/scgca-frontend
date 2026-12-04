@@ -27,8 +27,11 @@ const Labor = lazy(() => import('../pages/manoObra/Labor'))
 const Jornal = lazy(() => import('../pages/manoObra/Jornal'))
 const TipoJornal = lazy(() => import('../pages/manoObra/TipoJornal'))
 const TipoCuenta = lazy(() => import('../pages/servicios/TipoCuenta'))
+const Modulo = lazy(() => import('../pages/servicios/Modulo'))
 const CuentaComparativo = lazy(() => import('../pages/servicios/CuentaComparativo'))
 const Cuenta = lazy(() => import('../pages/servicios/Cuenta'))
+const Proveedor = lazy(() => import('../pages/servicios/Proveedor'))
+const MovSPP = lazy(() => import('../pages/servicios/MovSPP'))
 const MovMO = lazy(() => import('../pages/manoObra/MovMO'))
 
 export default function AppRoutes() {
@@ -114,6 +117,18 @@ export default function AppRoutes() {
             <PermissionRoute requiredPermissions={['ADMIN']} moduleCode="MOV_TAREO" requiredLevel="QUERY">
               <MainLayout onLogout={logout}>
                 <Tareo />
+              </MainLayout>
+            </PermissionRoute>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/mov-spp"
+        element={
+          <ProtectedRoute>
+            <PermissionRoute requiredPermissions={['ADMIN']}>
+              <MainLayout onLogout={logout}>
+                <MovSPP />
               </MainLayout>
             </PermissionRoute>
           </ProtectedRoute>
@@ -280,6 +295,18 @@ export default function AppRoutes() {
         }
       />
       <Route
+        path="/modulo"
+        element={
+          <ProtectedRoute>
+            <PermissionRoute requiredPermissions={['ADMIN']}>
+              <MainLayout onLogout={logout}>
+                <Modulo />
+              </MainLayout>
+            </PermissionRoute>
+          </ProtectedRoute>
+        }
+      />
+      <Route
         path="/tipo-cuenta"
         element={
           <ProtectedRoute>
@@ -310,6 +337,18 @@ export default function AppRoutes() {
             <PermissionRoute requiredPermissions={['ADMIN']}>
               <MainLayout onLogout={logout}>
                 <Cuenta />
+              </MainLayout>
+            </PermissionRoute>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/proveedor"
+        element={
+          <ProtectedRoute>
+            <PermissionRoute requiredPermissions={['ADMIN']}>
+              <MainLayout onLogout={logout}>
+                <Proveedor />
               </MainLayout>
             </PermissionRoute>
           </ProtectedRoute>

@@ -71,7 +71,7 @@ export default function TareoFilters({ busqueda, onBusqueda, estado, onEstadoCha
             <Box className="tareo-filters-panel__row tareo-filters-panel__row--primary">
             <FormControl className="tareo-filters-panel__year" size="small">
               <InputLabel id="tareo-year-label">Año</InputLabel>
-              <Select labelId="tareo-year-label" label="Año" value={String(anio ?? '')} onChange={(event) => onAnioChange(event.target.value)} inputProps={{ 'aria-label': 'Filtrar por año' }}>
+              <Select labelId="tareo-year-label" label="Año" value={String(anio ?? '')} onChange={(event) => onAnioChange(event.target.value)} SelectDisplayProps={{ 'aria-label': 'Filtrar por año' }}>
                 {Array.from({ length: new Date().getFullYear() - 2017 + 1 }, (_, index) => new Date().getFullYear() - index).map((year) => <MenuItem key={year} value={String(year)}>{year}</MenuItem>)}
               </Select>
             </FormControl>
@@ -84,7 +84,7 @@ export default function TareoFilters({ busqueda, onBusqueda, estado, onEstadoCha
               onChange={(_event, value) => onCentroCostoFiltro(value?.value ?? '')}
               getOptionLabel={(option) => `${option.cod_cc ?? ''} · ${option.desc_cc ?? ''}`.trim()}
               isOptionEqualToValue={(option, value) => option.value === value.value}
-              renderOption={(props, option) => <Box component="li" {...props} title={`${option.cod_cc ?? ''} · ${option.desc_cc ?? ''}`} sx={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{`${option.cod_cc ?? ''} · ${option.desc_cc ?? ''}`}</Box>}
+              renderOption={({ key, ...props }, option) => <Box key={key} component="li" {...props} title={`${option.cod_cc ?? ''} · ${option.desc_cc ?? ''}`} sx={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{`${option.cod_cc ?? ''} · ${option.desc_cc ?? ''}`}</Box>}
               renderInput={(params) => <TextField {...params} label="Centro de costo" placeholder="Todos" inputProps={{ ...params.inputProps, title: centroSeleccionado ? `${centroSeleccionado.cod_cc ?? ''} · ${centroSeleccionado.desc_cc ?? ''}` : undefined }} />}
             />}
             {!modoResumen && <Autocomplete
@@ -96,7 +96,7 @@ export default function TareoFilters({ busqueda, onBusqueda, estado, onEstadoCha
               onChange={(_event, value) => onMaquinariaFiltro(value?.value ?? '')}
               getOptionLabel={(option) => `${option.cod_cc ?? ''} · ${option.desc_cc ?? ''}`.trim()}
               isOptionEqualToValue={(option, value) => option.value === value.value}
-              renderOption={(props, option) => <Box component="li" {...props} title={`${option.cod_cc ?? ''} · ${option.desc_cc ?? ''}`} sx={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{`${option.cod_cc ?? ''} · ${option.desc_cc ?? ''}`}</Box>}
+              renderOption={({ key, ...props }, option) => <Box key={key} component="li" {...props} title={`${option.cod_cc ?? ''} · ${option.desc_cc ?? ''}`} sx={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{`${option.cod_cc ?? ''} · ${option.desc_cc ?? ''}`}</Box>}
               renderInput={(params) => <TextField {...params} label="Maquinaria" placeholder="Todas" inputProps={{ ...params.inputProps, title: maquinariaSeleccionada ? `${maquinariaSeleccionada.cod_cc ?? ''} · ${maquinariaSeleccionada.desc_cc ?? ''}` : undefined }} />}
             />}
             </Box>
@@ -128,14 +128,14 @@ export default function TareoFilters({ busqueda, onBusqueda, estado, onEstadoCha
             <Tooltip title={fechaDesde && fechaHasta ? `${dateLabel(fechaDesde)} – ${dateLabel(fechaHasta)}` : 'Seleccionar rango de fechas'}>
               <Button className="tareo-filters-panel__dates" variant="outlined" color="inherit" startIcon={<CalendarMonth sx={{ color: 'primary.main' }} />} onClick={(event) => setRangoAnchor(event.currentTarget)} aria-label={`Fechas: ${labelRango}`} aria-haspopup="dialog" aria-expanded={Boolean(rangoAnchor)}>
                 <Box component="span" sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', minWidth: 0, overflow: 'hidden' }}>
-                  <Typography component="span" variant="caption" color="text.secondary" lineHeight={1}>Fechas</Typography>
+                  <Typography component="span" variant="caption" color="text.secondary" sx={{ lineHeight: 1 }}>Fechas</Typography>
                   <Typography component="span" variant="body2" noWrap>{labelRango}</Typography>
                 </Box>
               </Button>
             </Tooltip>
             {!modoResumen && <FormControl className="tareo-filters-panel__state" size="small">
               <InputLabel id="tareo-state-label">Estado</InputLabel>
-              <Select labelId="tareo-state-label" label="Estado" value={estado} onChange={(event) => onEstadoChange(event.target.value)} inputProps={{ 'aria-label': 'Filtrar por estado' }}>
+              <Select labelId="tareo-state-label" label="Estado" value={estado} onChange={(event) => onEstadoChange(event.target.value)} SelectDisplayProps={{ 'aria-label': 'Filtrar por estado' }}>
                 <MenuItem value="">Todos</MenuItem>
                 <MenuItem value="1">Activo</MenuItem>
                 <MenuItem value="0">Inactivo</MenuItem>

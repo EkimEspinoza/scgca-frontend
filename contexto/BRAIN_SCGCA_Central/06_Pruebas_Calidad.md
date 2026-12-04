@@ -1,6 +1,6 @@
 # Pruebas y calidad — SCGCA Central
 
-**Actualizado:** 2026-11-19
+**Actualizado:** 2026-12-03
 
 ## 08. Pruebas y calidad
 
@@ -63,3 +63,8 @@ Registrar pruebas con fecha, entorno, caso, evidencia y resultado. Distinguir pr
 - Evidencia (log, captura o enlace):
 - Estado: APROBADO / FALLIDO / BLOQUEADO / NO EJECUTADO:
 - Defectos o seguimiento:
+
+
+- 2026-12-03, alineación BRAIN/Supabase/GitHub: Supabase Central listó 110 migraciones; 110 archivos locales coinciden en versión/nombre. Se renombraron 14 prefijos locales para corresponder con versiones ya registradas; no se ejecutó SQL. GitHub main coincidía con HEAD local previo 7eda6149193e54ebab83d163b7106d47db6e75d8 antes de integrar los cambios pendientes.
+- 2026-12-03, frontend Mov_SPP/Servicios: git diff --check pasó antes de documentar, con avisos LF/CRLF. El servidor Vite no arrancó por EPERM en node_modules/.vite. No se ejecutaron build, pruebas unitarias ni revisión manual en navegador; el frontend queda NO VERIFICADO en este corte.
+- La coincidencia del historial de migraciones no concilia los datos de una importación ni publica el frontend.

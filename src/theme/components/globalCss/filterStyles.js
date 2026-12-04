@@ -13,7 +13,7 @@ export function buildFilterGlobalCss(theme) {
       '& .MuiIconButton-root:not(.Mui-disabled):hover': { backgroundColor: theme.palette.action.hover, color: theme.palette.text.primary },
       '& .app-filters-row.app-filters-row': { display: 'flex', alignItems: 'center', gap: '8px', rowGap: theme.spacing(1.5), width: '100%', minWidth: 0, padding: 0, flexWrap: 'wrap' },
       '& .cuenta-filters-row.cuenta-filters-row': {
-        display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 0.8fr)',
+        display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 0.8fr) auto',
         alignItems: 'center', gap: '12px', width: '100%', minWidth: 0, padding: 0,
         '& > .MuiFormControl-root, & > .MuiAutocomplete-root': { width: '100%', minWidth: 0 },
       },

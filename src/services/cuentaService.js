@@ -27,19 +27,30 @@ const CAMPOS_CUENTA = 'ID_CUENTA, Id_Empresa, CUENTA, CUENTA_PK, DESCRIPCION_CUE
 
 function validarCuenta(datos) {
   const cuenta = Number(datos.CUENTA)
-  const cuentaPk = Number(datos.CUENTA_PK)
   const empresa = Number(datos.Id_Empresa)
   const comparativo = Number(datos.Id_Cuenta_Comparativo)
   if (!Number.isInteger(empresa) || empresa <= 0) throw new Error('Selecciona una empresa válida.')
   if (!Number.isInteger(cuenta) || cuenta <= 0) throw new Error('Ingresa un código de cuenta válido.')
-  if (!Number.isInteger(cuentaPk) || cuentaPk <= 0) throw new Error('Ingresa un código de cuenta global válido.')
+  const cuentaPk = Number(`${empresa}${cuenta}`)
+  if (!Number.isSafeInteger(cuentaPk) || cuentaPk <= 0) throw new Error('No se pudo generar una Cuenta PK válida con la empresa y la cuenta.')
   if (!datos.DESCRIPCION_CUENTA?.trim()) throw new Error('La descripción de la cuenta es obligatoria.')
   if (!Number.isInteger(comparativo) || comparativo <= 0) throw new Error('Selecciona una cuenta comparativo válida.')
   return { Id_Empresa: empresa, CUENTA: cuenta, CUENTA_PK: cuentaPk, DESCRIPCION_CUENTA: datos.DESCRIPCION_CUENTA.trim(), Id_Cuenta_Comparativo: comparativo }
 }
 
+function agregarCuentaALaDescripcion(descripcion, cuenta) {
+  const texto = descripcion.trim()
+  return texto.endsWith(`(${cuenta})`) ? texto : `${texto} (${cuenta})`
+}
+
 export async function crearCuenta(datos) {
-  const { data, error } = await supabase.from('Dim_Cuenta').insert({ ...validarCuenta(datos), estado: 1 }).select(CAMPOS_CUENTA).single()
+  const cuentaValidada = validarCuenta(datos)
+  const registro = {
+    ...cuentaValidada,
+    DESCRIPCION_CUENTA: agregarCuentaALaDescripcion(cuentaValidada.DESCRIPCION_CUENTA, cuentaValidada.CUENTA),
+    estado: 1,
+  }
+  const { data, error } = await supabase.from('Dim_Cuenta').insert(registro).select(CAMPOS_CUENTA).single()
   if (error) throw error
   return data
 }

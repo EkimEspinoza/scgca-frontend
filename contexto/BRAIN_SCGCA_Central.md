@@ -1,6 +1,6 @@
 # BRAIN maestro de SCGCA Central
 
-**Actualizado:** 2026-11-24
+**Actualizado:** 2026-12-03
 **Estado:** documento formal e índice del conocimiento consolidado del proyecto.
 **Regla de actualización:** cuando el usuario diga **BRAIN OK**, incorporar los acuerdos y avances recientes en los archivos pertinentes. Actualizar todos los archivos afectados por un cambio, sin duplicar información innecesariamente.
 
@@ -321,3 +321,16 @@ BRAIN OK significa consolidar los acuerdos y avances acumulados hasta ese moment
 - **CONFIRMADO — Supabase Central:** las migraciones `20261124231303`, `20261124232352` y `20261124234130` aparecen local y remotamente. Conteos verificados: Dim_TipoCuenta 11, Dim_Cuenta_Comparativo 263 y Dim_Cuenta 790. Total: 86 versiones de migración local/remota coincidentes; ninguna migración fue reaplicada.
 - **PENDIENTE — UI:** no se ejecutaron build, pruebas ni validación visual manual hoy; falta revisar paginación responsive y ambos temas.
 - **CONFIRMADO — GitHub:** el commit previo `f7c359d`, los cambios de catálogos/paginación y las actualizaciones del Brain están publicados en `main`; local y `origin/main` quedaron alineados al cerrar la jornada.
+
+
+### Actualización al 3 de diciembre de 2026 — Servicios y Mov_SPP
+
+- CONFIRMADO — Interfaz local: vistas de Módulo, Proveedor y Movimiento de Servicios (Mov_SPP), con filtros, formularios, tablas, rutas, navegación y servicios asociados. Las pantallas maestras de Servicios mantienen alcance ADMIN-only.
+- CONFIRMADO — Proveedor: RUC numérico de 11 dígitos como identificador; nombre en mayúsculas. La importación omite RUC ya registrados y reporta cuántas filas repetidas no insertó.
+- CONFIRMADO — Flujo Mov_SPP en Supabase: cabecera mov_spp_asiento identificada por nro_asiento_pk y tablas de detalle procesado, proceso y pendiente. nro_asiento_pk agrupa varias líneas; no identifica una línea. Los lotes se procesan en bloques de 200. Asientos inactivos actualizan su estado sin sustituir detalles y no se consideran en cálculos.
+- CONFIRMADO — Validaciones: cuenta y centro de costo deben existir; el centro requiere campaña salvo Maquinaria y Pozos/Reservorios. RUC vacío se representa como -- y no es error; RUC informado sin proveedor registrado queda pendiente. Filas idénticas van a Pendientes.
+- CONFIRMADO — Resumen Mov_SPP: suma solo líneas activas; incluye año, tipo de cuenta, estado y rango de fechas; presenta débitos/créditos MN y ME y netos Débito menos Crédito. Etapa se resuelve con Dim_Etapa_Costo.
+- CONFIRMADO — Supabase Central: 110 versiones remotas y 110 archivos locales alineados por versión y nombre tras renombrar 14 prefijos locales. No se ejecutó ni reaplicó SQL.
+- PENDIENTE — Validar en navegador carga, reanudación, filtros, validaciones, edición/acciones, resumen y exportaciones. Vite no arrancó en el entorno de revisión por EPERM en node_modules/.vite; build y prueba visual quedan NO VERIFICADOS.
+- PENDIENTE — Conciliar la última carga contra el archivo: filas omitidas por asiento existente, procesadas y pendientes antes de importar otra versión.
+- El push a GitHub no despliega el frontend a hosting.

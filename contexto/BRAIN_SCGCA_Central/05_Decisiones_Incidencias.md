@@ -1,6 +1,6 @@
 # Decisiones e incidencias — SCGCA Central
 
-**Actualizado:** 2026-11-19
+**Actualizado:** 2026-12-03
 
 ## Actualización del 18 de noviembre de 2026
 
@@ -98,3 +98,14 @@ Mantener este archivo como memoria consolidada. Distinguir hechos actuales de pr
 - **2026-11-16 — Alineación y diseño global:** se extendieron estilos compartidos de filtros, acciones, limpieza, encabezados y tablas; además se corrigió la superposición de celdas fijas sobre los encabezados Empresa/Fecha/Acciones de Mov_Tareo. El usuario confirmó el último ajuste visual. Build aprobado; sin revisión visual adicional en navegador.
 - **2026-11-16 — Supabase/migraciones:** Supabase Central (`ajzmheqoanihdujmgbhv`) registra 59 migraciones y sus versiones coinciden con los 59 archivos SQL locales. Se corrigió el nombre/versión local de `20261112233959_mov_tareo_importacion_segura.sql`; no se reaplicó SQL. La importación Excel continúa pendiente en frontend aunque las rutinas backend estén desplegadas.
 - **2026-11-17 — Mano de Obra:** se creó `Dim_TipoJornal` con Jornal Básico, Jornal Operador Maquinaria y Jefes de Campo o Administrativos; todos activos y con fechas. RLS limita todas las operaciones a ADMIN y `Dim_Labor_Final.id_Tipo_Jornal` quedó como FK. Se agregó `/tipo-jornal` al grupo Mano de Obra y la ruta/vista restringidas a ADMIN; Labor Final muestra nombres de Grupo Labor y Tipo de Jornal. La migración remota es `20261118001519_dim_tipo_jornal_admin_catalog` (sello UTC; día local Lima 17/11). No se hizo build, prueba manual ni sincronización GitHub.
+
+
+### Decisiones y acuerdos — 2026-12-03
+
+- Mov_SPP usa cabecera/detalle: nro_asiento_pk agrupa el asiento; varias líneas pueden compartirlo. La cabecera guarda datos generales y estado; las bandejas conservan líneas con cuenta, centro, importes y etapa.
+- Importación incremental: asientos existentes omiten sus detalles para preservar edición manual; se sincroniza el cambio de estado sin sobrescribir detalles. Procesar en bloques de 200.
+- Filas idénticas van a Pendientes para revisión; confirmar el criterio implementado antes de ampliar sus condiciones.
+- Filas inactivas no participan en resúmenes ni validaciones de detalle.
+- Validaciones: cuenta y centro deben existir; campaña aplica salvo Maquinaria y Pozos/Reservorios; RUC vacío es válido y se presenta como --; RUC informado no registrado queda pendiente.
+- Resumen: solo líneas activas; agrupar por empresa, mes y tipo de cuenta, con estado/fechas como filtros; mostrar importes MN/ME y netos débito menos crédito.
+- Etapa usa Dim_Etapa_Costo y debe presentarse por descripción. Acceso ADMIN-only por ahora.

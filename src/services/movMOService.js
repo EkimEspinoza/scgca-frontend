@@ -177,8 +177,35 @@ export async function obtenerResumenMensualMO({ idEmpresa, fechaDesde, fechaHast
     p_estado: estado === '' ? null : Number(estado),
   })
   if (error) throw error
+  const { data: planillas, error: errorPlanillas } = await supabase.rpc('resumen_mensual_planillas_mov_spp', {
+    p_id_empresa: idEmpresa ? Number(idEmpresa) : null,
+    p_fecha_desde: fechaDesde || null,
+    p_fecha_hasta: fechaHasta || null,
+    p_estado: estado === '' ? null : Number(estado),
+  })
+  if (errorPlanillas) throw errorPlanillas
 
-  const empresaIds = [...new Set((data ?? []).map((fila) => Number(fila.id_empresa)))]
+  const porPeriodo = new Map()
+  const clave = (fila) => `${Number(fila.id_empresa)}|${String(fila.periodo).slice(0, 10)}`
+  for (const fila of data ?? []) porPeriodo.set(clave(fila), { ...fila })
+  for (const fila of planillas ?? []) {
+    const key = clave(fila)
+    const actual = porPeriodo.get(key) ?? {
+      id_empresa: fila.id_empresa,
+      periodo: fila.periodo,
+      importe_labor: 0,
+      ess_labor: 0,
+      importe_total: 0,
+    }
+    actual.importe_planillas = Number(fila.importe_planillas ?? 0)
+    porPeriodo.set(key, actual)
+  }
+  const resumen = [...porPeriodo.values()].map((fila) => {
+    const importePlanillas = Number(fila.importe_planillas ?? 0)
+    const importeTotal = Number(fila.importe_total ?? 0)
+    return { ...fila, importe_planillas: importePlanillas, diferencia_planillas: importePlanillas - importeTotal }
+  })
+  const empresaIds = [...new Set(resumen.map((fila) => Number(fila.id_empresa)))]
   if (!empresaIds.length) return []
   const { data: empresas, error: errorEmpresas } = await supabase
     .from('Dim_Empresa')
@@ -186,7 +213,7 @@ export async function obtenerResumenMensualMO({ idEmpresa, fechaDesde, fechaHast
     .in('id_empresa', empresaIds)
   if (errorEmpresas) throw errorEmpresas
   const porId = new Map((empresas ?? []).map((empresa) => [Number(empresa.id_empresa), empresa]))
-  return (data ?? []).map((fila) => ({
+  return resumen.map((fila) => ({
     ...fila,
     empresa: porId.get(Number(fila.id_empresa)) ?? null,
   }))

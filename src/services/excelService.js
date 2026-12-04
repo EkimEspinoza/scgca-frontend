@@ -227,6 +227,14 @@ export function exportarTiposCuentaExcel(tipos, nombreArchivo = 'Tipos_de_Cuenta
   descargarExcel(datos, 'Tipos de Cuenta', nombreArchivo, [12, 42, 14])
 }
 
+export function exportarModulosExcel(modulos, nombreArchivo = 'Modulos') {
+  const datos = modulos.map((modulo) => ({
+    'Código de módulo': modulo.Cod_Modulo ?? '',
+    Estado: Number(modulo.estado) === 1 ? 'Activo' : 'Inactivo',
+  }))
+  descargarExcel(datos, 'Módulos', nombreArchivo, [24, 14])
+}
+
 export function exportarCuentasComparativoExcel(cuentas, nombreArchivo = 'Cuentas_Comparativo') {
   const datos = cuentas.map((cuenta) => ({
     Código: cuenta.Id_Cuenta_Comparativo ?? '',
@@ -307,8 +315,10 @@ export function exportarResumenMensualMOExcel(filas, nombreArchivo = 'Mov_MO_Res
     'Importe S/': Number(fila.importe_labor ?? 0),
     'EsSalud S/': Number(fila.ess_labor ?? 0),
     'Importe total S/': Number(fila.importe_total ?? 0),
+    'Planillas neto S/': Number(fila.importe_planillas ?? 0),
+    'Diferencia Planillas − MO S/': Number(fila.diferencia_planillas ?? 0),
   }))
-  descargarExcel(datos, 'Resumen mensual', nombreArchivo, [30, 12, 18, 18, 18, 20])
+  descargarExcel(datos, 'Resumen mensual', nombreArchivo, [30, 12, 18, 18, 18, 20, 24, 18])
 }
 
 export function exportarResumenMensualTareoExcel(filas, nombreArchivo = 'Mov_Tareo_Resumen') {

@@ -150,7 +150,7 @@ export default function MovMOForm({ open, registro, guardando, onClose, onGuarda
             }}
             getOptionLabel={(centro) => `${centro.cod_cc ?? ''} · ${centro.desc_cc ?? ''}`.trim()}
             isOptionEqualToValue={(option, value) => Number(option.cod_cc_pk) === Number(value.cod_cc_pk)}
-            renderOption={(props, centro) => <Box component="li" {...props} key={centro.cod_cc_pk} sx={{ minWidth: 0 }}><Typography noWrap title={`${centro.cod_cc ?? ''} · ${centro.desc_cc ?? ''}`}>{centro.cod_cc} · {centro.desc_cc}</Typography></Box>}
+            renderOption={({ key, ...props }, centro) => <Box key={key} component="li" {...props} sx={{ minWidth: 0 }}><Typography noWrap title={`${centro.cod_cc ?? ''} · ${centro.desc_cc ?? ''}`}>{centro.cod_cc} · {centro.desc_cc}</Typography></Box>}
             renderInput={(params) => <TextField {...params} required label="Centro de costo" placeholder="Buscar centro" />}
             disabled={cargandoCatalogos || guardando || !valores.id_empresa || (!modoNuevo && !tipoCentroId)}
           />

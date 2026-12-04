@@ -1,5 +1,5 @@
 // Presenta la consulta de cuentas por empresa y cuenta comparativo.
-import { AccountBalanceWalletOutlined, Add, Download, Edit as EditIcon } from '@mui/icons-material'
+import { Add, CleaningServices, Download, Edit as EditIcon } from '@mui/icons-material'
 import { Alert, Autocomplete, Box, Button, CircularProgress, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, MenuItem, Snackbar, Switch, TextField, Tooltip, Typography } from '@mui/material'
 import CompactModuleTheme from '../../components/common/CompactModuleTheme'
 import DataTable from '../../components/common/DataTable'
@@ -28,7 +28,7 @@ export default function Cuenta() {
 
   return <CompactModuleTheme>
     <Box className="app-module-flow" sx={{ width: '100%', height: '100%', minWidth: 0, minHeight: 0, display: 'flex', flexDirection: 'column', overflowX: 'hidden', overflowY: 'auto' }}>
-      <PageHeader icon={<AccountBalanceWalletOutlined />} title="Cuenta" description="Consulta y administra las cuentas contables y su clasificación comparativa por empresa." />
+      <PageHeader title="Cuenta" description="Consulta y administra las cuentas contables y su clasificación comparativa por empresa." />
       <FiltersToolbar
         disabled={cuenta.loading}
         actions={<>
@@ -60,6 +60,13 @@ export default function Cuenta() {
           <TextField select size="small" label="Estado" value={cuenta.estado} onChange={cuenta.handleEstado}>
             <MenuItem value="todos">Todos</MenuItem><MenuItem value="activos">Activo</MenuItem><MenuItem value="inactivos">Inactivo</MenuItem>
           </TextField>
+          <Tooltip title="Limpiar filtros" arrow>
+            <span>
+              <IconButton className="app-clear-filters-icon" onClick={cuenta.handleLimpiarFiltros} disabled={cuenta.loading || (cuenta.cuentaFiltro === 'todos' && cuenta.comparativoFiltro === 'todos' && cuenta.estado === 'todos')} aria-label="Limpiar filtros de cuentas">
+                <CleaningServices fontSize="small" />
+              </IconButton>
+            </span>
+          </Tooltip>
         </Box>
       </FiltersToolbar>
       {cuenta.error && <Box role="alert" sx={{ color: 'error.main', px: 1, py: 0.5 }}>{cuenta.error}</Box>}

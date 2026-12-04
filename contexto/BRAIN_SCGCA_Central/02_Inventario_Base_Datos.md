@@ -324,3 +324,17 @@ Consulta MCP al proyecto Central `ajzmheqoanihdujmgbhv` (PostgreSQL 17.6). Las t
 - `public."Dim_Cuenta"`: `ID_CUENTA` integer, `Id_Empresa` bigint FK a `Dim_Empresa`, `CUENTA` integer, `CUENTA_PK` bigint UNIQUE, `DESCRIPCION_CUENTA` varchar, `Id_Cuenta_Comparativo` smallint FK a `Dim_Cuenta_Comparativo`, `estado` smallint (0/1), `created_at`, `updated_at`; 790 filas.
 
 Las migraciones `20261124231303_dim_tipo_cuenta_admin_catalog`, `20261124232352_dim_cuenta_comparativo_admin_catalog` y `20261124234130_dim_cuenta_admin_catalog` están tanto en historial remoto como local. No se reaplicaron. Al 2026-11-24, las 86 versiones locales coinciden con Supabase Central.
+
+
+### Delta Mov_SPP y catálogos de Servicios — 2026-12-03
+
+Resumen basado en migraciones locales que coinciden con el historial de Supabase Central; no reemplaza una introspección actual de columnas, grants y policies.
+
+- Catálogos de Servicios incorporados al flujo: Dim_Modulo y Dim_Proveedor; además hay vistas para Dim_TipoCuenta, Dim_Cuenta_Comparativo y Dim_Cuenta.
+- mov_spp_asiento contiene datos comunes del asiento, con nro_asiento_pk único. Las líneas se enlazan mediante id_mov_spp_asiento. nro_asiento_pk agrupa detalles, no identifica de forma única cada línea.
+- Los detalles viven en mov_spp (procesado), mov_spp_proceso (staging/lote) y mov_spp_pendiente (con estado de validación y errores). El SQL inicial restringe estas tablas a ADMIN.
+- procesar_lote_mov_spp se ajustó para lotes de 200, omitir detalles de asientos existentes y actualizar estado de cabecera sin sustituir detalles. Hay RPC para estado de asiento y revalidación.
+- El RPC de resumen mensual filtra activos y calcula débitos/créditos MN y ME por empresa/mes; la versión reciente incorpora filtros de tipo de cuenta y estado.
+- Reglas: cuenta y centro registrados; campaña salvo Maquinaria y Pozos/Reservorios; RUC vacío válido, RUC informado sin proveedor pendiente; duplicados exactos pendientes; asiento inactivo no se valida ni participa en cálculos.
+- Migraciones fuente: 20261126204654–20261127051003 para catálogos/registro; 20261127052258–20261127174209 para flujo y validaciones; y 20261129165201, 20261201164632, 20261201220613, 20261201230604, 20261201232359, 20261202203552 y 20261203213622 para normalización, lotes y resúmenes.
+- El historial coincidente no valida por sí mismo los datos cargados ni la interfaz.

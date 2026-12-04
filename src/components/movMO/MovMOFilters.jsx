@@ -47,7 +47,7 @@ export default function MovMOFilters({
       <Box className="mov-mo-filters__row mov-mo-filters__row--catalog" sx={{ display: resumenEnUnaFila ? 'contents' : 'grid', alignItems: 'center', gap: 1, width: '100%', minWidth: 0 }}>
         <FormControl className="mov-mo-filter__year" size="small">
           <InputLabel id="mov-mo-year-label">Año</InputLabel>
-          <Select labelId="mov-mo-year-label" label="Año" value={String(anio ?? '')} onChange={(event) => onAnio(event.target.value)} inputProps={{ 'aria-label': 'Filtrar por año' }}>
+          <Select labelId="mov-mo-year-label" label="Año" value={String(anio ?? '')} onChange={(event) => onAnio(event.target.value)} SelectDisplayProps={{ 'aria-label': 'Filtrar por año' }}>
             {anios.map((year) => <MenuItem key={year} value={year}>{year}</MenuItem>)}
           </Select>
         </FormControl>
@@ -58,7 +58,7 @@ export default function MovMOFilters({
             size="small" options={centrosDisponibles} loading={opcionesCargando} value={centroSeleccionado}
             onChange={(_event, centro) => onCentroCosto(centro ? String(centro.cod_cc_pk) : '')}
             getOptionLabel={(centro) => `${centro.cod_cc ?? ''} · ${centro.desc_cc ?? ''}`.trim()}
-            renderOption={(props, centro) => <Box component="li" {...props} title={`${centro.cod_cc ?? ''} · ${centro.desc_cc ?? ''}`} sx={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{`${centro.cod_cc ?? ''} · ${centro.desc_cc ?? ''}`}</Box>}
+            renderOption={({ key, ...props }, centro) => <Box key={key} component="li" {...props} title={`${centro.cod_cc ?? ''} · ${centro.desc_cc ?? ''}`} sx={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{`${centro.cod_cc ?? ''} · ${centro.desc_cc ?? ''}`}</Box>}
             isOptionEqualToValue={(option, value) => Number(option.cod_cc_pk) === Number(value.cod_cc_pk)}
             sx={{ width: '100%', minWidth: 0, '& .MuiAutocomplete-input': { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } }}
             renderInput={(params) => <TextField {...params} label="Centro de costo" placeholder={tipoCentroId ? 'Selecciona un centro' : 'Todos'} inputProps={{ ...params.inputProps, title: centroSeleccionado ? `${centroSeleccionado.cod_cc ?? ''} · ${centroSeleccionado.desc_cc ?? ''}` : undefined }} />}
@@ -74,7 +74,7 @@ export default function MovMOFilters({
         <Tooltip title={fechaDesde && fechaHasta ? `${monthLabel(fechaDesde)} – ${monthLabel(fechaHasta)}` : 'Seleccionar rango de fechas'}>
           <Button className="tareo-filters-panel__dates mov-mo-filter__dates" variant="outlined" color="inherit" startIcon={<CalendarMonth sx={{ color: 'primary.main' }} />} onClick={(event) => setRangoAnchor(event.currentTarget)} aria-label={`Fechas: ${labelRango}`} aria-haspopup="dialog" aria-expanded={Boolean(rangoAnchor)} sx={{ minHeight: 40, justifyContent: 'flex-start', px: 1.5 }}>
             <Box component="span" sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', minWidth: 0, overflow: 'hidden' }}>
-              <Typography component="span" variant="caption" color="text.secondary" lineHeight={1}>Fechas</Typography>
+              <Typography component="span" variant="caption" color="text.secondary" sx={{ lineHeight: 1 }}>Fechas</Typography>
               <Typography component="span" variant="body2" noWrap>{labelRango}</Typography>
             </Box>
           </Button>

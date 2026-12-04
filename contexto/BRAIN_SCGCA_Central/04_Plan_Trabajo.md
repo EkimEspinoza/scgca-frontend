@@ -1,6 +1,6 @@
 # Plan de trabajo y seguimiento — SCGCA Central
 
-**Actualizado:** 2026-11-24
+**Actualizado:** 2026-12-03
 La lista registra pendientes y seguimiento. La actualización visual de Centro de Costos y Campañas quedó publicada. Tipo de Cambio usa tres decimales y quedó preparado para ingreso manual mientras se identifica una API de SUNAT estable.
 
 ## 07. Prioridades y plan de trabajo
@@ -55,3 +55,13 @@ El trabajo activo abarca **Mov_Tareo** y **Mov_MO**. La importación de Tareo ti
 - **CONFIRMADO — filtro global de empresa:** se quitó duplicidad del selector donde empresa ya está controlada por el encabezado global.
 - **PENDIENTE — calidad frontend:** no se ejecutaron build, pruebas ni validación visual manual hoy.
 - **CONFIRMADO — GitHub:** el commit previo `f7c359d`, los cambios de catálogos/paginación y las actualizaciones del Brain están publicados en `main`; local y `origin/main` quedaron alineados al cerrar la jornada.
+
+
+### Actualización al 3 de diciembre de 2026
+
+- EN DESARROLLO — Servicios: vistas locales para Módulo, Proveedor y Mov_SPP; administración ADMIN-only según lo acordado. Falta revisión funcional integral.
+- CONFIRMADO — Supabase Central tiene 110 migraciones y los 110 archivos locales coinciden por versión/nombre. El flujo Mov_SPP usa cabecera/detalle, procesamiento de 200 en 200 y bandejas procesado/proceso/pendiente.
+- PENDIENTE — Validar carga/reanudación sin doble ejecución, cambio de estado de asiento, filtros, edición y eliminación permitida en Pendientes, exportaciones y conciliación de conteos con el archivo.
+- PENDIENTE — Confirmar visualmente resumen: sumas activas, tipo de cuenta, estado/fechas y exportación.
+- PENDIENTE — Conformidad funcional completa de Mov_Tareo y Mov_MO y reprocesar la carga integral acordada tras cerrar sus validaciones.
+- PENDIENTE — Publicación del frontend en hosting; el push a main no la realiza.

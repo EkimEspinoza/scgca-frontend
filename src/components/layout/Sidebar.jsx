@@ -214,7 +214,63 @@ function Sidebar({
                 <List sx={{ px: 0.5, py: 0.75 }}>
                     <SidebarPrimaryItems items={itemsVisibles} isActive={isActive} onNavigate={handleNavigate} selectedSx={activeNavItemSx} />
 
-                    {tareosVisibles.length > 0 && (
+                    {manoObraVisibles.length > 0 && (
+                    <>
+                        {!collapsed && (
+                            <ListItemButton onClick={handleManoObraToggle} sx={{ minHeight: 42, px: 2, backgroundColor: manoObraActivo ? 'action.hover' : 'transparent', '&:hover': { backgroundColor: 'action.hover' } }}>
+                                <ListItemIcon sx={{ minWidth: 0, mr: 2, justifyContent: 'center' }}><Person fontSize="small" /></ListItemIcon>
+                                <ListItemText primary="Mano de Obra" sx={{ '& .MuiListItemText-primary': { fontSize: '0.8125rem', lineHeight: 1.25 } }} />
+                                {manoObraOpen ? <ExpandMore fontSize="small" /> : <ChevronRight fontSize="small" />}
+                            </ListItemButton>
+                        )}
+                        {!collapsed && (
+                            <Collapse in={manoObraOpen} timeout="auto" unmountOnExit>
+                                <List component="div" disablePadding>
+                                    <SidebarSubmenuItems items={manoObraVisibles} isActive={isActive} onNavigate={handleNavigate} selectedSx={activeNavItemSx} separators />
+                                </List>
+                            </Collapse>
+                        )}
+                        {collapsed && (
+                            <Tooltip title="Mano de Obra" placement="right">
+                                <Box sx={{ display: 'flex', justifyContent: 'center' }}>
+                                    <ListItemButton onClick={handleManoObraToggle} sx={{ minHeight: 42, justifyContent: 'center', px: 2, backgroundColor: manoObraActivo ? 'action.hover' : 'transparent' }}>
+                                        <ListItemIcon sx={{ minWidth: 0, justifyContent: 'center' }}><Person fontSize="small" /></ListItemIcon>
+                                    </ListItemButton>
+                                </Box>
+                            </Tooltip>
+                        )}
+                    </>
+                )}
+
+                {serviciosVisibles.length > 0 && (
+                    <>
+                        {!collapsed && (
+                            <ListItemButton onClick={handleServiciosToggle} sx={{ minHeight: 42, px: 2, backgroundColor: serviciosActivo ? 'action.hover' : 'transparent', '&:hover': { backgroundColor: 'action.hover' } }}>
+                                <ListItemIcon sx={{ minWidth: 0, mr: 2, justifyContent: 'center' }}><ListAlt fontSize="small" /></ListItemIcon>
+                                <ListItemText primary="Servicios" sx={{ '& .MuiListItemText-primary': { fontSize: '0.8125rem', lineHeight: 1.25 } }} />
+                                {serviciosOpen ? <ExpandMore fontSize="small" /> : <ChevronRight fontSize="small" />}
+                            </ListItemButton>
+                        )}
+                        {!collapsed && (
+                            <Collapse in={serviciosOpen} timeout="auto" unmountOnExit>
+                                <List component="div" disablePadding>
+                                    <SidebarSubmenuItems items={serviciosVisibles} isActive={isActive} onNavigate={handleNavigate} selectedSx={activeNavItemSx} separators />
+                                </List>
+                            </Collapse>
+                        )}
+                        {collapsed && (
+                            <Tooltip title="Servicios" placement="right">
+                                <Box sx={{ display: 'flex', justifyContent: 'center' }}>
+                                    <ListItemButton onClick={handleServiciosToggle} sx={{ minHeight: 42, justifyContent: 'center', px: 2, backgroundColor: serviciosActivo ? 'action.hover' : 'transparent' }}>
+                                        <ListItemIcon sx={{ minWidth: 0, justifyContent: 'center' }}><ListAlt fontSize="small" /></ListItemIcon>
+                                    </ListItemButton>
+                                </Box>
+                            </Tooltip>
+                        )}
+                    </>
+                )}
+
+                {tareosVisibles.length > 0 && (
                         <>
                             <ListItemButton
                                 onClick={handleTareosToggle}
@@ -229,36 +285,6 @@ function Sidebar({
                             <Collapse in={tareosOpen} timeout="auto" unmountOnExit>
                                 <List component="div" disablePadding>
                                     <SidebarSubmenuItems items={tareosVisibles} isActive={isActive} onNavigate={handleNavigate} selectedSx={activeNavItemSx} />
-                                </List>
-                            </Collapse>
-                        </>
-                    )}
-
-                    {manoObraVisibles.length > 0 && (
-                        <>
-                            <ListItemButton onClick={handleManoObraToggle} sx={{ minHeight: 42, px: 2, backgroundColor: manoObraActivo ? 'action.hover' : 'transparent', '&:hover': { backgroundColor: 'action.hover' } }}>
-                                <ListItemIcon sx={{ minWidth: 0, mr: 2, justifyContent: 'center' }}><Person fontSize="small" /></ListItemIcon>
-                                <ListItemText primary="Mano de Obra" sx={{ '& .MuiListItemText-primary': { fontSize: '0.8125rem', lineHeight: 1.25 } }} />
-                                {manoObraOpen ? <ExpandMore fontSize="small" /> : <ChevronRight fontSize="small" />}
-                            </ListItemButton>
-                            <Collapse in={manoObraOpen} timeout="auto" unmountOnExit>
-                                <List component="div" disablePadding>
-                                    <SidebarSubmenuItems items={manoObraVisibles} isActive={isActive} onNavigate={handleNavigate} selectedSx={activeNavItemSx} separators />
-                                </List>
-                            </Collapse>
-                        </>
-                    )}
-
-                    {serviciosVisibles.length > 0 && (
-                        <>
-                            <ListItemButton onClick={handleServiciosToggle} sx={{ minHeight: 42, px: 2, backgroundColor: serviciosActivo ? 'action.hover' : 'transparent', '&:hover': { backgroundColor: 'action.hover' } }}>
-                                <ListItemIcon sx={{ minWidth: 0, mr: 2, justifyContent: 'center' }}><ListAlt fontSize="small" /></ListItemIcon>
-                                <ListItemText primary="Servicios" sx={{ '& .MuiListItemText-primary': { fontSize: '0.8125rem', lineHeight: 1.25 } }} />
-                                {serviciosOpen ? <ExpandMore fontSize="small" /> : <ChevronRight fontSize="small" />}
-                            </ListItemButton>
-                            <Collapse in={serviciosOpen} timeout="auto" unmountOnExit>
-                                <List component="div" disablePadding>
-                                    <SidebarSubmenuItems items={serviciosVisibles} isActive={isActive} onNavigate={handleNavigate} selectedSx={activeNavItemSx} />
                                 </List>
                             </Collapse>
                         </>
@@ -415,41 +441,6 @@ function Sidebar({
             <List sx={{ px: 0.5, py: 0.75 }}>
                 <SidebarPrimaryItems items={itemsVisibles} collapsed={collapsed} isActive={isActive} onNavigate={handleNavigate} selectedSx={activeNavItemSx} />
 
-                {tareosVisibles.length > 0 && (
-                    <>
-                        {!collapsed && (
-                            <ListItemButton
-                                onClick={handleTareosToggle}
-                                sx={{ minHeight: 42, px: 2, backgroundColor: tareosActivo ? 'action.hover' : 'transparent', '&:hover': { backgroundColor: 'action.hover' } }}
-                            >
-                                <ListItemIcon sx={{ minWidth: 0, mr: 2, justifyContent: 'center' }}>
-                                    <AccessTime fontSize="small" />
-                                </ListItemIcon>
-                                <ListItemText primary="Tareos" sx={{ '& .MuiListItemText-primary': { fontSize: '0.8125rem', lineHeight: 1.25 } }} />
-                                {tareosOpen ? <ExpandMore fontSize="small" /> : <ChevronRight fontSize="small" />}
-                            </ListItemButton>
-                        )}
-                        {!collapsed && (
-                            <Collapse in={tareosOpen} timeout="auto" unmountOnExit>
-                                <List component="div" disablePadding>
-                                    <SidebarSubmenuItems items={tareosVisibles} isActive={isActive} onNavigate={handleNavigate} selectedSx={activeNavItemSx} />
-                                </List>
-                            </Collapse>
-                        )}
-                        {collapsed && (
-                            <Tooltip title="Tareos" placement="right">
-                                <Box sx={{ display: 'flex', justifyContent: 'center' }}>
-                                    <ListItemButton onClick={handleTareosToggle} sx={{ minHeight: 42, justifyContent: 'center', px: 2, backgroundColor: tareosActivo ? 'action.hover' : 'transparent' }}>
-                                        <ListItemIcon sx={{ minWidth: 0, justifyContent: 'center' }}>
-                                            <AccessTime fontSize="small" />
-                                        </ListItemIcon>
-                                    </ListItemButton>
-                                </Box>
-                            </Tooltip>
-                        )}
-                    </>
-                )}
-
                 {manoObraVisibles.length > 0 && (
                     <>
                         {!collapsed && (
@@ -490,7 +481,7 @@ function Sidebar({
                         {!collapsed && (
                             <Collapse in={serviciosOpen} timeout="auto" unmountOnExit>
                                 <List component="div" disablePadding>
-                                    <SidebarSubmenuItems items={serviciosVisibles} isActive={isActive} onNavigate={handleNavigate} selectedSx={activeNavItemSx} />
+                                    <SidebarSubmenuItems items={serviciosVisibles} isActive={isActive} onNavigate={handleNavigate} selectedSx={activeNavItemSx} separators />
                                 </List>
                             </Collapse>
                         )}
@@ -499,6 +490,41 @@ function Sidebar({
                                 <Box sx={{ display: 'flex', justifyContent: 'center' }}>
                                     <ListItemButton onClick={handleServiciosToggle} sx={{ minHeight: 42, justifyContent: 'center', px: 2, backgroundColor: serviciosActivo ? 'action.hover' : 'transparent' }}>
                                         <ListItemIcon sx={{ minWidth: 0, justifyContent: 'center' }}><ListAlt fontSize="small" /></ListItemIcon>
+                                    </ListItemButton>
+                                </Box>
+                            </Tooltip>
+                        )}
+                    </>
+                )}
+
+                {tareosVisibles.length > 0 && (
+                    <>
+                        {!collapsed && (
+                            <ListItemButton
+                                onClick={handleTareosToggle}
+                                sx={{ minHeight: 42, px: 2, backgroundColor: tareosActivo ? 'action.hover' : 'transparent', '&:hover': { backgroundColor: 'action.hover' } }}
+                            >
+                                <ListItemIcon sx={{ minWidth: 0, mr: 2, justifyContent: 'center' }}>
+                                    <AccessTime fontSize="small" />
+                                </ListItemIcon>
+                                <ListItemText primary="Tareos" sx={{ '& .MuiListItemText-primary': { fontSize: '0.8125rem', lineHeight: 1.25 } }} />
+                                {tareosOpen ? <ExpandMore fontSize="small" /> : <ChevronRight fontSize="small" />}
+                            </ListItemButton>
+                        )}
+                        {!collapsed && (
+                            <Collapse in={tareosOpen} timeout="auto" unmountOnExit>
+                                <List component="div" disablePadding>
+                                    <SidebarSubmenuItems items={tareosVisibles} isActive={isActive} onNavigate={handleNavigate} selectedSx={activeNavItemSx} />
+                                </List>
+                            </Collapse>
+                        )}
+                        {collapsed && (
+                            <Tooltip title="Tareos" placement="right">
+                                <Box sx={{ display: 'flex', justifyContent: 'center' }}>
+                                    <ListItemButton onClick={handleTareosToggle} sx={{ minHeight: 42, justifyContent: 'center', px: 2, backgroundColor: tareosActivo ? 'action.hover' : 'transparent' }}>
+                                        <ListItemIcon sx={{ minWidth: 0, justifyContent: 'center' }}>
+                                            <AccessTime fontSize="small" />
+                                        </ListItemIcon>
                                     </ListItemButton>
                                 </Box>
                             </Tooltip>

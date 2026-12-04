@@ -5,7 +5,7 @@ export const sidebarGroupRoutes = {
   maestros: ['/empresas', '/etapa-costo', '/centro-costos', '/variedades', '/tipos-centro-costo', '/tipos-maquinaria', '/comparativos', '/tipo-cambio', '/campanas'],
   tareos: ['/mov-tareo'],
   manoObra: ['/grupo-labor', '/labor-final', '/labor', '/jornal', '/tipo-jornal', '/mov-mo'],
-  servicios: ['/tipo-cuenta', '/cuenta-comparativo', '/cuenta'],
+  servicios: ['/cuenta', '/tipo-cuenta', '/cuenta-comparativo', '/modulo', '/proveedor', '/mov-spp'],
   accesos: ['/usuarios', '/modulos', '/permisos'],
 }
 
@@ -41,11 +41,13 @@ const manoObraItems = [
 ]
 
 const serviciosItems = [
+  { text: 'Cuenta', path: '/cuenta', permissions: ['ADMIN'] },
   { text: 'Tipo de Cuenta', path: '/tipo-cuenta', permissions: ['ADMIN'] },
   { text: 'Cuenta Comparativo', path: '/cuenta-comparativo', permissions: ['ADMIN'] },
-  { text: 'Cuenta', path: '/cuenta', permissions: ['ADMIN'] },
+  { text: 'Módulo', path: '/modulo', permissions: ['ADMIN'] },
+  { text: 'Proveedor', path: '/proveedor', permissions: ['ADMIN'] },
+  { text: 'Mov. Servicios', path: '/mov-spp', permissions: ['ADMIN'], separador: true },
 ]
-
 const accesosItems = [
   { text: 'Usuarios', path: '/usuarios' },
   { text: 'Módulos', path: '/modulos' },

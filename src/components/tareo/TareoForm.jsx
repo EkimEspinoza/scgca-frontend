@@ -151,7 +151,7 @@ export default function TareoForm({ open, registro, pendiente = false, guardando
               onChange={(_event, centro) => { setValores((actual) => ({ ...actual, cod_cc: centro ? String(centro.cod_cc) : '' })); setErroresCampo((actual) => ({ ...actual, cod_cc: '' })); setError('') }}
               getOptionLabel={(centro) => centro?.desc_cc ?? ''}
               isOptionEqualToValue={(option, value) => Number(option.cod_cc_pk) === Number(value.cod_cc_pk)}
-              renderOption={(props, centro) => <Box component="li" {...props} key={centro.cod_cc_pk} sx={{ minWidth: 0, gap: 1 }}><Typography variant="caption" color="text.secondary">{centro.cod_cc}</Typography><Typography noWrap title={centro.desc_cc}>{centro.desc_cc}</Typography></Box>}
+              renderOption={({ key, ...props }, centro) => <Box key={key} component="li" {...props} sx={{ minWidth: 0, gap: 1 }}><Typography variant="caption" color="text.secondary">{centro.cod_cc}</Typography><Typography noWrap title={centro.desc_cc}>{centro.desc_cc}</Typography></Box>}
               renderInput={(params) => <TextField {...params} label="Centro de costo" placeholder="Buscar centro de costo" required error={Boolean(erroresCampo.cod_cc)} helperText={erroresCampo.cod_cc} />}
               disabled={guardando || cargandoCentros}
             />
@@ -163,7 +163,7 @@ export default function TareoForm({ open, registro, pendiente = false, guardando
               onChange={(_event, maquinaria) => { setValores((actual) => ({ ...actual, cod_cc_maq: maquinaria ? String(maquinaria.cod_cc) : '' })); setErroresCampo((actual) => ({ ...actual, cod_cc_maq: '' })); setError('') }}
               getOptionLabel={(maquinaria) => maquinaria?.desc_cc ?? ''}
               isOptionEqualToValue={(option, value) => Number(option.cod_cc_pk) === Number(value.cod_cc_pk)}
-              renderOption={(props, maquinaria) => <Box component="li" {...props} key={maquinaria.cod_cc_pk} sx={{ minWidth: 0, gap: 1 }}><Typography variant="caption" color="text.secondary">{maquinaria.cod_cc}</Typography><Typography noWrap title={maquinaria.desc_cc}>{maquinaria.desc_cc}</Typography></Box>}
+              renderOption={({ key, ...props }, maquinaria) => <Box key={key} component="li" {...props} sx={{ minWidth: 0, gap: 1 }}><Typography variant="caption" color="text.secondary">{maquinaria.cod_cc}</Typography><Typography noWrap title={maquinaria.desc_cc}>{maquinaria.desc_cc}</Typography></Box>}
               renderInput={(params) => <TextField {...params} label="Maquinaria, pozos o reservorios" placeholder="Buscar maquinaria, pozo o reservorio" required error={Boolean(erroresCampo.cod_cc_maq)} helperText={erroresCampo.cod_cc_maq} />}
               disabled={guardando || cargandoCentros}
             />

@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useEmpresa } from '../context/useEmpresa'
 import { actualizarCuenta, cambiarEstadoCuenta, crearCuenta, obtenerCuentas } from '../services/cuentaService'
 
-const formularioInicial = { Id_Empresa: '', CUENTA: '', CUENTA_PK: '', DESCRIPCION_CUENTA: '', Id_Cuenta_Comparativo: '' }
+const formularioInicial = { Id_Empresa: '', CUENTA: '', DESCRIPCION_CUENTA: '', Id_Cuenta_Comparativo: '' }
 
 export function useCuenta() {
   const { empresaActual } = useEmpresa()
@@ -60,12 +60,13 @@ export function useCuenta() {
   const handleCuentaFiltro = (value) => { setCuentaFiltro(value); setPagina(0) }
   const handleComparativoFiltro = (value) => { setComparativoFiltro(value); setPagina(0) }
   const handleEstado = (event) => { setEstado(event.target.value); setPagina(0) }
+  const handleLimpiarFiltros = () => { setCuentaFiltro('todos'); setComparativoFiltro('todos'); setEstado('todos'); setPagina(0) }
   const handlePagina = (_event, nueva) => setPagina(nueva)
   const handleRegistrosPorPagina = (event) => { setRegistrosPorPagina(Number(event.target.value)); setPagina(0) }
   const handleNuevo = () => { setModoEdicion(false); setSeleccionada(null); setFormulario({ ...formularioInicial }); setErroresFormulario({}); setDialogOpen(true) }
   const handleEditar = (cuenta) => {
     setModoEdicion(true); setSeleccionada(cuenta)
-    setFormulario({ Id_Empresa: String(cuenta.Id_Empresa), CUENTA: String(cuenta.CUENTA), CUENTA_PK: String(cuenta.CUENTA_PK), DESCRIPCION_CUENTA: cuenta.DESCRIPCION_CUENTA ?? '', Id_Cuenta_Comparativo: String(cuenta.Id_Cuenta_Comparativo) })
+    setFormulario({ Id_Empresa: String(cuenta.Id_Empresa), CUENTA: String(cuenta.CUENTA), DESCRIPCION_CUENTA: cuenta.DESCRIPCION_CUENTA ?? '', Id_Cuenta_Comparativo: String(cuenta.Id_Cuenta_Comparativo) })
     setErroresFormulario({}); setDialogOpen(true)
   }
   const handleCerrarDialog = () => { if (!guardando) { setDialogOpen(false); setSeleccionada(null); setFormulario({ ...formularioInicial }); setErroresFormulario({}) } }
@@ -75,7 +76,6 @@ export function useCuenta() {
     const errores = {}
     if (!formulario.Id_Empresa) errores.Id_Empresa = 'Selecciona una empresa.'
     if (!/^\d+$/.test(formulario.CUENTA) || Number(formulario.CUENTA) <= 0) errores.CUENTA = 'Ingresa un código de cuenta válido.'
-    if (!/^\d+$/.test(formulario.CUENTA_PK) || Number(formulario.CUENTA_PK) <= 0) errores.CUENTA_PK = 'Ingresa un código global válido.'
     if (!formulario.DESCRIPCION_CUENTA.trim()) errores.DESCRIPCION_CUENTA = 'La descripción es obligatoria.'
     if (!formulario.Id_Cuenta_Comparativo) errores.Id_Cuenta_Comparativo = 'Selecciona una cuenta comparativo.'
     setErroresFormulario(errores)
@@ -115,7 +115,7 @@ export function useCuenta() {
     loading, exportandoExcel, guardando, cambiandoEstado, error, mensaje, empresasCatalogo, comparativosCatalogo, cuentasOpciones,
     idEmpresa, cuentaFiltro, comparativoFiltro, estado, pagina, registrosPorPagina, cuentas: paginadas, total: filtradas.length,
     dialogOpen, modoEdicion, formulario, erroresFormulario, tipoCambioEstado,
-    handleCuentaFiltro, handleComparativoFiltro, handleEstado, handlePagina, handleRegistrosPorPagina, handleExportarExcel, handleNuevo, handleEditar,
+    handleCuentaFiltro, handleComparativoFiltro, handleEstado, handleLimpiarFiltros, handlePagina, handleRegistrosPorPagina, handleExportarExcel, handleNuevo, handleEditar,
     handleCerrarDialog, handleCambioFormulario, handleCambioCatalogo, handleGuardar, handleSolicitarCambioEstado,
     handleCerrarConfirmacionEstado, handleConfirmarCambioEstado, handleCerrarMensaje: () => setMensaje(''), handleCerrarError: () => setError(''),
   }
