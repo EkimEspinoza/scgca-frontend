@@ -11,7 +11,7 @@ export default function TipoCambioDialogs({
 }) {
   return (
     <>
-                {/* DIÁLOGO DE INGRESO MANUAL */}
+                {/* CONFIRMACIÓN DE TIPO DE CAMBIO CONSULTADO A SUNAT */}
                 <Dialog
                     open={dialogPropuestaOpen}
                     onClose={() => !guardando && setDialogPropuestaOpen(false)}
@@ -34,7 +34,7 @@ export default function TipoCambioDialogs({
                         {propuesta && (
                             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, pt: 1 }}>
                                 <Alert severity="info" sx={{ borderRadius: 1 }}>
-                                    El valor inicia en 1.000. Reemplázalo manualmente por el tipo de cambio oficial antes de guardar.
+                                    Valor de Venta consultado en SUNAT. Confirma el periodo, la fecha publicada y el importe antes de guardar.
                                 </Alert>
                                 <Box
                                     sx={{
@@ -52,18 +52,21 @@ export default function TipoCambioDialogs({
                                         {formatearPeriodo(propuesta.anho, propuesta.mes)}
                                     </Typography>
                                     <Typography variant="body2" color="text.secondary">
-                                        Tipo de cambio (editable)
+                                        Fecha publicada por SUNAT
+                                    </Typography>
+                                    <Typography variant="body1" fontWeight={600} sx={{ mb: 2 }}>
+                                        {propuesta.fecha_publicacion}
+                                    </Typography>
+                                    <Typography variant="body2" color="text.secondary">
+                                        Venta SUNAT
                                     </Typography>
                                     <TextField
                                         label="Tipo de cambio"
                                         type="number"
                                         value={propuesta.tipo_cambio}
-                                        onChange={(event) => setPropuesta((actual) => ({
-                                            ...actual,
-                                            tipo_cambio: event.target.value
-                                        }))}
+                                        InputProps={{ readOnly: true }}
                                         inputProps={{ min: 0, step: '0.001' }}
-                                        helperText="Ingresa el valor oficial con hasta tres decimales."
+                                        helperText="Importe obtenido de la publicación exacta del último día del mes."
                                         fullWidth
                                         required
                                         sx={{
@@ -81,7 +84,7 @@ export default function TipoCambioDialogs({
                                     />
                                 </Box>
                                 <Typography variant="caption" color="text.secondary">
-                                    El registro no se guarda hasta que confirmes. Verifica el valor antes de continuar.
+                            El periodo solo se guarda después de tu confirmación. Si SUNAT no publica para el último día del mes, no se habilita el registro.
                                 </Typography>
                             </Box>
                         )}

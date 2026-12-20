@@ -1,8 +1,8 @@
 
 import useTipoCambio from '../../hooks/useTipoCambio'
 import { formatearPeriodo } from '../../hooks/tipoCambioFormatters'
-import { Alert, Box, Button, CircularProgress, IconButton, Paper, Snackbar, Typography } from '@mui/material'
-import { CloudDownload, CurrencyExchange } from '@mui/icons-material'
+import { Alert, Box, Paper, Typography } from '@mui/material'
+import { CurrencyExchange } from '@mui/icons-material'
 import SearchInput from '../../components/common/SearchInput'
 import PageHeader from '../../components/common/PageHeader'
 import CompactModuleTheme from '../../components/common/CompactModuleTheme'
@@ -12,7 +12,7 @@ import TipoCambioDialogs from '../../components/TipoCambioDialogs'
 
 function TipoCambio() {
     const {
-        siguientePeriodo, propuesta, setPropuesta, tipoSeleccionado,
+        siguientePeriodo, ultimoTipoCambio, propuesta, setPropuesta, tipoSeleccionado,
         formulario, erroresFormulario, loading, consultando, guardando, error, setError, mensaje, setMensaje,
         dialogEdicionOpen, dialogPropuestaOpen, setDialogPropuestaOpen,
         busqueda, pagina, registrosPorPagina, tiposCambioFiltrados, tiposCambioPaginados,
@@ -42,12 +42,7 @@ function TipoCambio() {
                 pb: 1
             }}
         >
-            <PageHeader
-                icon={<CurrencyExchange />}
-                title="Tipo de cambio"
-                description="Consulta y administra los tipos de cambio registrados por período."
-                sx={{ mb: 0 }}
-            />
+
             {/* ENCABEZADO */}
 
             {/* TARJETAS DE PERÍODOS */}
@@ -58,10 +53,7 @@ function TipoCambio() {
             <Box
                 sx={{
                     display: 'grid',
-                    gridTemplateColumns: {
-                        xs: '1fr',
-                        md: 'minmax(0, 8fr) minmax(0, 8fr)'
-                    },
+                    gridTemplateColumns: 'minmax(0, 1fr)',
                     gap: 2,
                     alignItems: 'start'
                 }}
@@ -78,139 +70,87 @@ function TipoCambio() {
                         minWidth: 0
                     }}
                 >
-                    {/* Encabezado de consulta */}
+                    {/* Estado del cierre mensual automático */}
+                    <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1.5 }}>
+                        <Box sx={{ color: 'success.main', display: 'flex', mt: 0.25 }}>
+                            <CurrencyExchange />
+                        </Box>
+                        <Box sx={{ minWidth: 0 }}>
+                            <Typography variant="subtitle1" fontWeight={700}>
+                                Cierre mensual automático
+                            </Typography>
+                            <Typography variant="body2" color="text.secondary">
+                                El sistema revisa el siguiente periodo todos los días a las 5:00 a. m., hora de Lima.
+                            </Typography>
+                        </Box>
+                    </Box>
+
                     <Box
                         sx={{
-                            display: 'flex',
-                            alignItems: 'flex-start',
+                            mt: 2,
+                            display: 'grid',
+                            gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))' },
                             gap: 1.5
                         }}
                     >
                         <Box
                             sx={{
-                                color: 'success.main',
-                                display: 'flex',
-                                mt: 0.25
+                                p: 1.5,
+                                borderRadius: 1,
+                                backgroundColor: 'action.hover',
+                                minWidth: 0
                             }}
                         >
-                            <CloudDownload />
-                        </Box>
-
-                        <Box sx={{ minWidth: 0 }}>
-                            <Typography
-                                variant="subtitle1"
-                                fontWeight={700}
-                            >
-                                Ingreso manual del tipo de cambio
+                            <Typography variant="body2" color="text.secondary">
+                                Siguiente periodo por cerrar
                             </Typography>
-
-                            <Typography
-                                variant="body2"
-                                color="text.secondary"
-                            >
-                                El sistema propone 1.000 como valor inicial. Actualízalo con el dato oficial antes de guardarlo.
+                            <Typography variant="body1" fontWeight={700}>
+                                {siguientePeriodo
+                                    ? formatearPeriodo(siguientePeriodo.anho, siguientePeriodo.mes)
+                                    : 'No disponible'}
+                            </Typography>
+                            <Typography variant="caption" color="text.secondary">
+                                {siguientePeriodo
+                                    ? 'Se incorporará al finalizar el mes si está registrada su cotización exacta.'
+                                    : 'Revisa que exista un histórico mensual inicial en TipoCambio.'}
                             </Typography>
                         </Box>
-                    </Box>
 
-                    
-                    {/* Período pendiente y botón de consulta en la misma fila */}
-                    {siguientePeriodo && (
                         <Box
                             sx={{
-                                mt: 2,
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'space-between',
-                                gap: 2,
-                                flexWrap: 'wrap'
+                                p: 1.5,
+                                borderRadius: 1,
+                                backgroundColor: 'action.hover',
+                                minWidth: 0
                             }}
                         >
-                            {/* Caja del período */}
-                            <Box
-                                sx={{
-                                    p: 1.5,
-                                    borderRadius: 1,
-                                    backgroundColor: 'action.hover',
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    gap: 1,
-                                    flexWrap: 'wrap',
-                                    flex: 1,
-                                    minWidth: 0
-                                }}
-                            >
-                                <Typography
-                                    variant="body2"
-                                    color="text.secondary"
-                                >
-                                    Período por consultar:
+                            <Typography variant="body2" color="text.secondary">
+                                Último periodo registrado
+                            </Typography>
+                            <Typography variant="body1" fontWeight={700}>
+                                {ultimoTipoCambio
+                                    ? formatearPeriodo(ultimoTipoCambio.anho, ultimoTipoCambio.mes)
+                                    : 'Sin periodos registrados'}
+                            </Typography>
+                            {ultimoTipoCambio && (
+                                <Typography variant="caption" color="text.secondary">
+                                    Venta: {Number(ultimoTipoCambio.tipo_cambio).toFixed(3)}
                                 </Typography>
-
-                                <Typography
-                                    variant="body2"
-                                    fontWeight={700}
-                                >
-                                    {formatearPeriodo(
-                                        siguientePeriodo.anho,
-                                        siguientePeriodo.mes
-                                    )}
-                                </Typography>
-                            </Box>
-
-                            {/* Botón a la derecha */}
-                            <Button
-                                variant="contained"
-                                onClick={handlePrepararIngresoManual}
-                                disabled={
-                                    consultando ||
-                                    loading ||
-                                    !siguientePeriodo
-                                }
-                                startIcon={
-                                    consultando
-                                        ? (
-                                            <CircularProgress
-                                                size={18}
-                                                color="inherit"
-                                            />
-                                        )
-                                        : <CurrencyExchange />
-                                }
-                                sx={{
-                                    borderRadius: 1,
-                                    textTransform: 'none',
-                                    fontWeight: 600,
-                                    flexShrink: 0
-                                }}
-                            >
-                                {consultando
-                                    ? 'Preparando...'
-                                    : 'Ingresar siguiente mes'}
-                            </Button>
+                            )}
                         </Box>
-                    )}
-
-                    {/* Mensaje de error de consulta */}
-                    {error && (
-                        <Alert
-                            severity="error"
-                            sx={{
-                                mt: 2,
-                                borderRadius: 1
-                            }}
-                        >
-                            {error}
-                        </Alert>
-                    )}
-
+                    </Box>
+                    <Alert severity="info" sx={{ mt: 2, borderRadius: 1 }}>
+                        Si aún falta la Venta del último día calendario en historial_TC, se notificará a ADMIN y se volverá a intentar al día siguiente.
+                    </Alert>
                 </Paper>
+
 
                 {/* Panel del histórico de tipos de cambio */}
                 <Paper
                     elevation={0}
                     sx={{
                         p: 2.5,
+                        pb: 1.5,
                         border: '1px solid',
                         borderColor: 'divider',
                         borderRadius: 1,
@@ -219,33 +159,37 @@ function TipoCambio() {
                     }}
                 >
                     {/* Encabezado y buscador del histórico */}
-                    <Box sx={{ minWidth: 0 }}>
-                        <Typography
-                            variant="subtitle1"
-                            fontWeight={700}
-                            sx={{ mb: 0.5 }}
-                        >
-                            Histórico de tipos de cambio
-                        </Typography>
-
-                        <Typography
-                            variant="body2"
-                            color="text.secondary"
-                            sx={{ mb: 2 }}
-                        >
-                            Consulta y administra los valores mensuales compartidos por las empresas.
-                        </Typography>
-
+                    <Box
+                        sx={{
+                            display: 'grid',
+                            gridTemplateColumns: { xs: '1fr', md: 'minmax(0, 1fr) minmax(320px, 0.9fr)' },
+                            alignItems: 'center',
+                            gap: 2,
+                            width: '100%',
+                            minWidth: 0,
+                        }}
+                    >
+                        <Box sx={{ minWidth: 0 }}>
+                            <Typography variant="subtitle1" fontWeight={700} sx={{ mb: 0.5 }}>
+                                Histórico de tipos de cambio
+                            </Typography>
+                            <Typography variant="body2" color="text.secondary">
+                                Consulta y administra los valores mensuales compartidos por las empresas.
+                            </Typography>
+                        </Box>
                         <SearchInput
                             value={busqueda}
                             onChange={handleCambioBusqueda}
                             placeholder="Buscar por año, mes, tipo de cambio o estado..."
                             ariaLabel="Buscar en el histórico de tipos de cambio"
+                            maxWidth="100%"
                         />
+                        <Box sx={{ gridColumn: { xs: '1', md: '1 / -1' } }}>
                         <ActiveFilterChips
                             filters={busqueda.trim() ? [{ id: 'busqueda', label: `Búsqueda: ${busqueda}`, onRemove: () => handleCambioBusqueda({ target: { value: '' } }) }] : []}
                             onClear={busqueda.trim() ? () => handleCambioBusqueda({ target: { value: '' } }) : undefined}
                         />
+                        </Box>
                     </Box>
                     {/* Mantén aquí la tabla del histórico y su paginación */}
                 </Paper>

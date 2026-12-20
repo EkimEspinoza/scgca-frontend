@@ -436,3 +436,8 @@ enabled = true
 verify_jwt = true
 import_map = "./functions/importar-mov-tareo/deno.json"
 entrypoint = "./functions/importar-mov-tareo/index.ts"
+
+[functions.consultar-tipo-cambio-sunat]
+enabled = true
+verify_jwt = true
+entrypoint = "./functions/consultar-tipo-cambio-sunat/index.ts"

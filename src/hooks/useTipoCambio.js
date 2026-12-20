@@ -1,8 +1,8 @@
 // Gestiona estado y acciones de useTipoCambio.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
-  actualizarTipoCambio, crearTipoCambio, obtenerSiguientePeriodo, obtenerTiposCambio,
-  obtenerUltimoTipoCambio, prepararTipoCambioManual,
+  actualizarTipoCambio, consultarTipoCambioSunat, crearTipoCambio,
+  obtenerSiguientePeriodo, obtenerTiposCambio, obtenerUltimoTipoCambio,
 } from '../services/tipoCambioService'
 import { formatearPeriodo, formularioTipoCambioInicial } from './tipoCambioFormatters'
 
@@ -81,11 +81,29 @@ export default function useTipoCambio() {
       setConsultando(true)
       setError('')
       setPropuesta(null)
-      setPropuesta(await prepararTipoCambioManual())
+      const periodo = await obtenerSiguientePeriodo()
+      if (periodo.requiereInicializacion) {
+        throw new Error('No existe un histórico inicial. Debes cargar los períodos históricos antes de consultar el siguiente mes.')
+      }
+
+      const resultado = await consultarTipoCambioSunat(periodo.anho, periodo.mes)
+      if (!resultado?.publicado) {
+        setError(resultado?.message || 'SUNAT no publicó la Venta para el último día del mes. No se registró ningún dato.')
+        return
+      }
+
+      setPropuesta({
+        disponible: true,
+        anho: periodo.anho,
+        mes: periodo.mes,
+        tipo_cambio: resultado.venta,
+        fecha_publicacion: resultado.fecha,
+        fuente: 'SUNAT',
+      })
       setDialogPropuestaOpen(true)
     } catch (err) {
-      console.error('Error preparando el tipo de cambio:', err)
-      setError(err?.message || 'No se pudo preparar el registro manual.')
+      console.error('Error consultando el tipo de cambio SUNAT:', err)
+      setError(err?.message || 'No se pudo consultar el tipo de cambio en SUNAT.')
     } finally {
       setConsultando(false)
     }

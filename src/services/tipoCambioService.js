@@ -89,6 +89,28 @@ export async function obtenerSiguientePeriodo() {
     }
 }
 
+// Consulta la venta publicada para el último día calendario exacto del mes.
+export async function consultarTipoCambioSunat(anho, mes) {
+    const { data, error } = await supabase.functions.invoke('consultar-tipo-cambio-sunat', {
+        body: { anho: Number(anho), mes: Number(mes) },
+    })
+
+    if (error) {
+        let detalle = error.message
+        if (error.context instanceof Response) {
+            try {
+                const respuesta = await error.context.clone().json()
+                detalle = respuesta.message || detalle
+            } catch {
+                // Mantener el mensaje original si la respuesta no es JSON.
+            }
+        }
+        throw new Error(detalle || 'No se pudo consultar el tipo de cambio en SUNAT.')
+    }
+
+    return data
+}
+
 
 // =========================================================
 // PREPARAR TIPO DE CAMBIO PARA INGRESO MANUAL
